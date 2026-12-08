@@ -330,7 +330,7 @@ class PostFormWithSites(PostForm):
         self.fields["contests"].disabled = False
 
     def save(self, commit=True) -> Post:
-        post = super().save(commit=False)
+        post = super().save(commit=commit)
 
         post.contests.set(set(self.cleaned_data["contests"]) | {self.contest.id})
 
