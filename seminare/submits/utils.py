@@ -8,11 +8,14 @@ from django.core.files import File
 from django.core.files.base import ContentFile
 from judge_client.client import JudgeClient, Submit
 from PIL import Image
+from pillow_heif import register_heif_opener
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 
 JSON: TypeAlias = dict[str, "JSON"] | list["JSON"] | str | int | float | bool | None
+
+register_heif_opener()
 
 
 def combine_images_into_pdf(files):
