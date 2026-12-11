@@ -56,6 +56,12 @@ def combine_images_into_pdf(files):
         raise RuntimeError(f"Failed to combine files into a PDF: {e}")
 
 
+def is_pdf(uploaded_file) -> bool:
+    header = uploaded_file.read(5)
+    uploaded_file.seek(0)
+    return header == b"%PDF-"
+
+
 def enqueue_judge_submit(namespace: str, task: str, user: User, file: File) -> Submit:
     judge = JudgeClient(judge_token=settings.JUDGE_TOKEN, judge_url=settings.JUDGE_URL)
 
