@@ -27,7 +27,7 @@ from seminare.submits.models import (
     TextSubmit,
 )
 from seminare.submits.tasks import mail_reviewer
-from seminare.submits.utils import combine_images_into_pdf, enqueue_judge_submit
+from seminare.submits.utils import combine_images_into_pdf, enqueue_judge_submit, is_pdf
 from seminare.users.mixins.permissions import ContestOrganizerRequired
 from seminare.users.models import User
 
@@ -98,7 +98,7 @@ class FileSubmitCreateView(SubmitCreateView):
         files = form.cleaned_data["files"]
         final_file = files[0]
         _, ext = os.path.splitext(files[0].name)
-        if len(files) > 1 or ext.lower() in {".jpg", ".jpeg", ".png"}:
+        if len(files) > 1 or ext.lower() != ".pdf" or not is_pdf(files[0]):
             try:
                 final_file = combine_images_into_pdf(files)
             except RuntimeError:

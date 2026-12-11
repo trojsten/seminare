@@ -8,11 +8,14 @@ from django.core.files import File
 from django.core.files.base import ContentFile
 from judge_client.client import JudgeClient, Submit
 from PIL import Image
+from pillow_heif import register_heif_opener
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 
 JSON: TypeAlias = dict[str, "JSON"] | list["JSON"] | str | int | float | bool | None
+
+register_heif_opener()
 
 
 def combine_images_into_pdf(files):
@@ -54,6 +57,12 @@ def combine_images_into_pdf(files):
         return pdf_content
     except Exception as e:
         raise RuntimeError(f"Failed to combine files into a PDF: {e}")
+
+
+def is_pdf(uploaded_file) -> bool:
+    header = uploaded_file.read(5)
+    uploaded_file.seek(0)
+    return header == b"%PDF-"
 
 
 def enqueue_judge_submit(namespace: str, task: str, user: User, file: File) -> Submit:
