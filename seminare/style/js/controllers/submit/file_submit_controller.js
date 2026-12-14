@@ -1,4 +1,4 @@
-import { Controller } from "@hotwired/stimulus";
+import {Controller} from "@hotwired/stimulus";
 
 export default class extends Controller {
     static targets = ["fileInput", "dropZone", "form", "errorContainer", "errorMessage"]
@@ -40,7 +40,7 @@ export default class extends Controller {
         for (const file of [...this.fileSubmits, ...this.fileInputTarget.files]) {
             if (file.type === 'application/pdf') {
                 ++pdfs;
-            } else if (file.type.startsWith('image/')) {
+            } else if (file.type.startsWith('image/') && file.type !== 'image/svg+xml') {
                 ++images;
             } else {
                 ++other;

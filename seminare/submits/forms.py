@@ -31,9 +31,7 @@ class FileFieldForm(forms.Form):
         if len(files) <= 0:
             raise forms.ValidationError({"files": "Nahraj aspoň jeden súbor."})
 
-        if len(files) > 1 and not all(
-            f.name.lower().endswith((".jpg", ".jpeg", ".png")) for f in files
-        ):
+        if len(files) > 1 and any(f.name.lower().endswith(".pdf") for f in files):
             raise forms.ValidationError(
                 {
                     "files": "Možeš odovzdať iba jeden PDF súbor, alebo viacero obrázkov (.jpg, .jpeg, .png)"
